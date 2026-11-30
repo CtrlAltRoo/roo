@@ -1,25 +1,38 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Setups Only</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Setups — Mon Nov 30, 2026</title>
 <style>
-:root{--bg:#0d1117;--surface:#161b22;--border:#30363d;--text:#e6edf3;--muted:#8b949e;--green:#3fb950;--red:#f85149;--yellow:#d29922}
-body{margin:0;background:var(--bg);color:var(--text);font:13px/1.4 -apple-system,Segoe UI,Roboto,Arial,sans-serif;padding:12px 16px}
-h1{font-size:15px;margin:0 0 2px}.top{color:var(--muted);font-size:12px;margin-bottom:10px}
-.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px}
-.s{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--red);border-radius:6px;padding:8px 10px}
-.s.l{border-left-color:var(--green)}.s h2{font-size:13.5px;margin:0 0 4px}
-ul{margin:0;padding-left:16px}li{margin:1px 0}
-.f{margin-top:10px;color:var(--muted);font-size:12px;border-top:1px solid var(--border);padding-top:6px}.f b{color:var(--yellow)}
+:root{--bg:#0d1117;--surface:#161b22;--border:#30363d;--text:#e6edf3;--muted:#8b949e;--green:#3fb950;--red:#f85149;--yellow:#d29922;--blue:#388bfd}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:13px/1.35 -apple-system,Segoe UI,Roboto,sans-serif;padding:10px 16px}
+h1{font-size:15px;margin:0 0 2px}.top{color:var(--muted);font-size:12px;margin-bottom:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px}
+.s{background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:7px 10px}
+.s h2{font-size:13px;margin:0 0 3px}.L{color:var(--green)}.S{color:var(--red)}
+ul{margin:0;padding-left:16px}li{margin:1px 0}.c{color:var(--yellow);font-size:12px;margin-top:3px}
+.f{margin-top:8px;color:var(--muted);font-size:12px;border-top:1px solid var(--border);padding-top:6px}
 </style></head><body>
-<h1>Setups — Friday, November 27, 2026 (early close)</h1>
-<div class="top">Levels: NQ Dec 26 (NQZ26), last 26,000.50 · ES Dec 26 (ESZ26), last 7,187.50 · CL Jan 27, last 84.15 as of ~5:00 PM ET Wed Nov 25</div>
-<div class="g">
-<div class="s l"><h2>MNQ Long (conditional)</h2><ul><li>Window: 2:00–9:30 AM ET</li><li>Condition: only if NQ trades ≤ 25,689 pre-market</li><li>Trigger: SSL sweep of the Thursday Globex low, then 5m CISD up</li><li>Entry: FVG CE of the reversal leg</li><li>Stop: 25,600</li><li>Target 1: 26,000</li><li>Invalid if: 15m close &lt; 25,600 or 12:45 PM</li></ul></div>
-<div class="s"><h2>MNQ Short</h2><ul><li>Window: 9:30–11:00 AM ET</li><li>Trigger: BSL sweep above 26,350.75, then 5m MSS below 26,280</li><li>Entry: FVG CE ~26,300–26,330</li><li>Stop: 26,450</li><li>Target 1: 26,000</li><li>Target 2: 25,689</li><li>Invalid if: 15m close &gt; 26,450 or no fill by 11:00</li></ul></div>
-<div class="s l"><h2>MNQ Long</h2><ul><li>Window: 9:30–11:00 AM ET</li><li>Trigger: SSL sweep below 25,998, then 5m CISD/MSS up</li><li>Entry: OTE 62–79% / FVG CE</li><li>Stop: 25,880</li><li>Target 1: 26,279.50</li><li>Target 2: 26,350.75</li><li>Invalid if: 15m close &lt; 25,880 or no fill by 11:00</li></ul></div>
-<div class="s l"><h2>MES Long</h2><ul><li>Window: 9:30–11:30 AM ET</li><li>Trigger: sweep below 7,144.75, then 5m MSS up</li><li>Entry: FVG CE ~7,150</li><li>Stop: 7,120</li><li>Target 1: 7,187.50</li><li>Target 2: 7,224</li><li>Invalid if: 15m close &lt; 7,120 or no fill by 11:30</li></ul></div>
-<div class="s"><h2>MES Short</h2><ul><li>Window: 9:30–11:30 AM ET</li><li>Trigger: sweep above 7,224, then 5m MSS down</li><li>Entry: 7,215–7,224 FVG</li><li>Stop: 7,250</li><li>Target 1: 7,187.50</li><li>Target 2: 7,145</li><li>Invalid if: 15m close &gt; 7,250 or no fill by 11:30</li></ul></div>
-<div class="s"><h2>MCL Short</h2><ul><li>Window: 9:00 AM–12:30 PM ET</li><li>Condition: no new Hormuz/Saudi escalation headline</li><li>Trigger: sweep above 84.26, then 5m MSS down</li><li>Entry: 84.10–84.25</li><li>Stop: 84.75</li><li>Target 1: 83.20</li><li>Target 2: 82.20</li><li>Invalid if: 15m close &gt; 84.75 or 12:30 PM</li></ul></div>
+<h1>Setups — Monday, November 30, 2026</h1>
+<div class="top">Levels: MNQ = NQ Dec 26 (NQZ26), last 26,977.75 · MES = ES Dec 26 (ESZ26), last 7,337.75 · MCL = CL Jan 27, last 84.33 · MGC = GC Feb 27, last 3,675.2 — as of 8:19 AM ET</div>
+<div class="grid">
+<div class="s"><h2>MCL <span class="L">Long</span></h2><ul>
+<li>Window: 9:00–11:00 ET</li><li>Trigger: pullback into OTE 83.09–83.41 (82.71→84.54 leg), then 5m MSS up</li>
+<li>Entry: 83.30</li><li>Stop: 82.65</li><li>Target 1: 84.54</li><li>Target 2: 85.00</li><li>Invalid if: 15m close below 82.71, or no fill by 11:00</li></ul></div>
+<div class="s"><h2>MNQ <span class="S">Short</span></h2><ul>
+<li>Window: 9:30–11:00 ET</li><li>Trigger: rally into 27,100–27,165 (ON high / BSL), rejection, 5m MSS down</li>
+<li>Entry: 27,080 (FVG CE)</li><li>Stop: 27,215</li><li>Target 1: 26,870</li><li>Target 2: 26,795</li><li>Invalid if: 5m close above 27,215, or no trigger by 10:45</li></ul></div>
+<div class="s"><h2>MNQ <span class="L">Long</span></h2><ul>
+<li>Window: 9:30–11:30 ET</li><li>Trigger: SSL sweep below 26,768.25 into NWOG 26,765–26,825, then 5m MSS up</li>
+<li>Entry: 26,790</li><li>Stop: 26,700</li><li>Target 1: 26,977</li><li>Target 2: 27,137</li><li>Invalid if: 15m close below 26,700, or no trigger by 11:00</li></ul></div>
+<div class="s"><h2>MES <span class="S">Short</span></h2><ul>
+<li>Window: 9:50–10:10 ET (Silver Bullet)</li><li>Trigger: sweep of 7,374.5 ON high, then 1m/5m MSS + FVG down</li>
+<li>Entry: 7,362</li><li>Stop: 7,385</li><li>Target 1: 7,320</li><li>Target 2: 7,310</li><li>Invalid if: no sweep by 10:10</li></ul>
+<div class="c">Conditional: direction of the 9:45 Chicago PMI displacement must agree (down).</div></div>
+<div class="s"><h2>MES <span class="L">Long</span></h2><ul>
+<li>Window: 9:30–11:30 ET</li><li>Trigger: sweep of 7,309.25 ON low / NWOG 7,308–7,318 fill, then 5m MSS up</li>
+<li>Entry: 7,313</li><li>Stop: 7,292</li><li>Target 1: 7,343</li><li>Target 2: 7,374</li><li>Invalid if: 15m close below 7,292</li></ul></div>
+<div class="s"><h2>MGC <span class="S">Short</span></h2><ul>
+<li>Window: 8:20–11:00 ET</li><li>Trigger: retrace into 3,700–3,710, then 5m MSS down</li>
+<li>Entry: 3,705</li><li>Stop: 3,735</li><li>Target 1: 3,667</li><li>Target 2: 3,645</li><li>Invalid if: 15m close above 3,731.3</li></ul></div>
 </div>
-<div class="f">High-impact data today: none scheduled. Cash closes 1:00 PM, CME equity halt ~1:15 PM ET. OPEC+ meets Sun Nov 29.<br><b>Flat by 12:45 PM ET (early close; replaces the 4 PM rule). No overnight holds.</b></div>
+<div class="f">High-impact data today: Chicago PMI ~9:45 ET · Dallas Fed Mfg ~10:30 ET · month-end rebalancing into 3:50–4:00 PM. (Tue: ISM Mfg + JOLTS 10:00 · Fri: NFP 8:30 · FOMC Dec 9 2:00 PM)<br><b>Flat by 4 PM ET, no overnight holds.</b></div>
 </body></html>
