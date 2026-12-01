@@ -1,38 +1,65 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Setups — Mon Nov 30, 2026</title>
-<style>
-:root{--bg:#0d1117;--surface:#161b22;--border:#30363d;--text:#e6edf3;--muted:#8b949e;--green:#3fb950;--red:#f85149;--yellow:#d29922;--blue:#388bfd}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:13px/1.35 -apple-system,Segoe UI,Roboto,sans-serif;padding:10px 16px}
-h1{font-size:15px;margin:0 0 2px}.top{color:var(--muted);font-size:12px;margin-bottom:8px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px}
-.s{background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:7px 10px}
-.s h2{font-size:13px;margin:0 0 3px}.L{color:var(--green)}.S{color:var(--red)}
-ul{margin:0;padding-left:16px}li{margin:1px 0}.c{color:var(--yellow);font-size:12px;margin-top:3px}
-.f{margin-top:8px;color:var(--muted);font-size:12px;border-top:1px solid var(--border);padding-top:6px}
-</style></head><body>
-<h1>Setups — Monday, November 30, 2026</h1>
-<div class="top">Levels: MNQ = NQ Dec 26 (NQZ26), last 26,977.75 · MES = ES Dec 26 (ESZ26), last 7,337.75 · MCL = CL Jan 27, last 84.33 · MGC = GC Feb 27, last 3,675.2 — as of 8:19 AM ET</div>
-<div class="grid">
-<div class="s"><h2>MCL <span class="L">Long</span></h2><ul>
-<li>Window: 9:00–11:00 ET</li><li>Trigger: pullback into OTE 83.09–83.41 (82.71→84.54 leg), then 5m MSS up</li>
-<li>Entry: 83.30</li><li>Stop: 82.65</li><li>Target 1: 84.54</li><li>Target 2: 85.00</li><li>Invalid if: 15m close below 82.71, or no fill by 11:00</li></ul></div>
-<div class="s"><h2>MNQ <span class="S">Short</span></h2><ul>
-<li>Window: 9:30–11:00 ET</li><li>Trigger: rally into 27,100–27,165 (ON high / BSL), rejection, 5m MSS down</li>
-<li>Entry: 27,080 (FVG CE)</li><li>Stop: 27,215</li><li>Target 1: 26,870</li><li>Target 2: 26,795</li><li>Invalid if: 5m close above 27,215, or no trigger by 10:45</li></ul></div>
-<div class="s"><h2>MNQ <span class="L">Long</span></h2><ul>
-<li>Window: 9:30–11:30 ET</li><li>Trigger: SSL sweep below 26,768.25 into NWOG 26,765–26,825, then 5m MSS up</li>
-<li>Entry: 26,790</li><li>Stop: 26,700</li><li>Target 1: 26,977</li><li>Target 2: 27,137</li><li>Invalid if: 15m close below 26,700, or no trigger by 11:00</li></ul></div>
-<div class="s"><h2>MES <span class="S">Short</span></h2><ul>
-<li>Window: 9:50–10:10 ET (Silver Bullet)</li><li>Trigger: sweep of 7,374.5 ON high, then 1m/5m MSS + FVG down</li>
-<li>Entry: 7,362</li><li>Stop: 7,385</li><li>Target 1: 7,320</li><li>Target 2: 7,310</li><li>Invalid if: no sweep by 10:10</li></ul>
-<div class="c">Conditional: direction of the 9:45 Chicago PMI displacement must agree (down).</div></div>
-<div class="s"><h2>MES <span class="L">Long</span></h2><ul>
-<li>Window: 9:30–11:30 ET</li><li>Trigger: sweep of 7,309.25 ON low / NWOG 7,308–7,318 fill, then 5m MSS up</li>
-<li>Entry: 7,313</li><li>Stop: 7,292</li><li>Target 1: 7,343</li><li>Target 2: 7,374</li><li>Invalid if: 15m close below 7,292</li></ul></div>
-<div class="s"><h2>MGC <span class="S">Short</span></h2><ul>
-<li>Window: 8:20–11:00 ET</li><li>Trigger: retrace into 3,700–3,710, then 5m MSS down</li>
-<li>Entry: 3,705</li><li>Stop: 3,735</li><li>Target 1: 3,667</li><li>Target 2: 3,645</li><li>Invalid if: 15m close above 3,731.3</li></ul></div>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Setups Only</title><style>
+:root{--bg:#0d1117;--surface:#161b22;--surface2:#1c2128;--border:#30363d;--text:#e6edf3;--text-muted:#8b949e;--blue:#388bfd;--green:#3fb950;--red:#f85149;--yellow:#d29922;--purple:#bc8cff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 -apple-system,Segoe UI,Roboto,monospace}
+header{position:sticky;top:0;z-index:9;background:var(--surface);border-bottom:1px solid var(--border);padding:10px 16px}
+header h1{margin:0;font-size:18px}header .meta{color:var(--text-muted);font-size:12px}
+main{max-width:1100px;margin:0 auto;padding:16px}
+section{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:14px 16px;margin:0 0 16px}
+h2{margin:0 0 10px;font-size:17px;color:var(--blue)}h3{font-size:15px;margin:12px 0 6px}h4{margin:0 0 6px;font-size:14px}
+.alert.flip-confirm{background:#0d2018;border:2px solid var(--green)}
+table{width:100%;border-collapse:collapse;font-size:13px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--border);padding:6px 8px;text-align:left;vertical-align:top}th{background:var(--surface2);color:var(--text-muted)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.wide{grid-column:1/-1}
+.card,.setup{background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:10px 12px}
+.setups{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.setup h3{margin:0 0 4px;font-size:14px;color:var(--purple)}.setup ul{margin:0;padding-left:16px;font-size:12.5px}
+.badge,.tag{display:inline-block;padding:1px 7px;border-radius:10px;font-size:11px;border:1px solid var(--border);color:var(--text-muted)}
+.badge.green{color:var(--green);border-color:var(--green)}.badge.yellow,.tag{color:var(--yellow);border-color:var(--yellow)}
+.badge.red{color:var(--red);border-color:var(--red)}.badge.blue{color:var(--blue);border-color:var(--blue)}
+.up{color:var(--green)}.down{color:var(--red)}.muted{color:var(--text-muted)}.small{font-size:12px}
+footer{color:var(--text-muted);font-size:12px;text-align:center;padding:16px}
+@media(max-width:700px){.grid2{grid-template-columns:1fr}}
+ body{font-size:13px} main{padding:10px}</style></head><body><main>
+<section><h2>🎯 Setups — Tuesday, December 1, 2026</h2><p class="small">Levels: NQ Dec 26 (NQZ26) last 27,240.25 · ES Dec 26 (ESZ26) last 7,382.75 · CL Jan 27 last 84.66 · GC last 3,684.20 — as of 8:41 AM ET, Dec 1, 2026</p><div class="setups"><div class="setup"><h3>MGC Long <span class="tag">conditional</span></h3><ul>
+<li><b>Window:</b> 8:20–11:00 ET</li>
+<li><b>Trigger:</b> SSL sweep below 3,665 (prior settle), then 5m MSS back above 3,675</li>
+<li><b>Entry:</b> FVG CE ~3,670</li>
+<li><b>Stop:</b> 3,655</li>
+<li><b>Target 1:</b> 3,700</li>
+<li><b>Target 2:</b> 3,720</li>
+<li><b>Invalid if:</b> 15m close below 3,650, or 11:00 ET</li></ul></div>
+<div class="setup"><h3>MCL Long <span class="tag">conditional</span></h3><ul>
+<li><b>Window:</b> 9:00–11:00 ET</li>
+<li><b>Condition:</b> Only if CL holds above 83.50 through the 9:00 pit open</li>
+<li><b>Trigger:</b> Pullback into 83.80–84.00, then 1m CISD up</li>
+<li><b>Entry:</b> 84.00</li>
+<li><b>Stop:</b> 83.40</li>
+<li><b>Target 1:</b> 85.00</li>
+<li><b>Target 2:</b> 85.60</li>
+<li><b>Invalid if:</b> Trades below 83.40, or 11:00 ET</li></ul></div>
+<div class="setup"><h3>MNQ Long</h3><ul>
+<li><b>Window:</b> 9:30–11:00 ET</li>
+<li><b>Trigger:</b> SSL sweep below 27,100 (prior settle), then 5m MSS back above 27,160</li>
+<li><b>Entry:</b> OTE / FVG CE ~27,140</li>
+<li><b>Stop:</b> 27,060</li>
+<li><b>Target 1:</b> 27,300</li>
+<li><b>Target 2:</b> 27,400</li>
+<li><b>Invalid if:</b> 15m close below 27,000, or 11:00 ET</li></ul></div>
+<div class="setup"><h3>MNQ Silver Bullet (either side) <span class="tag">conditional</span></h3><ul>
+<li><b>Window:</b> 9:50–10:10 ET</li>
+<li><b>Condition:</b> No entry before the 10:00 ISM/JOLTS print; trade the first FVG left by the post-print displacement</li>
+<li><b>Trigger:</b> Displacement + MSS on 1m after 10:00</li>
+<li><b>Entry:</b> FVG CE</li>
+<li><b>Stop:</b> Beyond the displacement swing (max 40 pts)</li>
+<li><b>Target 1:</b> Long 27,300 / Short 27,100</li>
+<li><b>Invalid if:</b> No FVG by 10:10</li></ul></div>
+<div class="setup"><h3>MES Short</h3><ul>
+<li><b>Window:</b> 10:00–11:30 ET</li>
+<li><b>Trigger:</b> BSL run above 7,400 on the data, then 5m MSS below 7,385</li>
+<li><b>Entry:</b> OTE ~7,395</li>
+<li><b>Stop:</b> 7,415</li>
+<li><b>Target 1:</b> 7,365</li>
+<li><b>Target 2:</b> 7,350</li>
+<li><b>Invalid if:</b> 15m acceptance above 7,420, or 11:30 ET</li></ul></div>
 </div>
-<div class="f">High-impact data today: Chicago PMI ~9:45 ET · Dallas Fed Mfg ~10:30 ET · month-end rebalancing into 3:50–4:00 PM. (Tue: ISM Mfg + JOLTS 10:00 · Fri: NFP 8:30 · FOMC Dec 9 2:00 PM)<br><b>Flat by 4 PM ET, no overnight holds.</b></div>
-</body></html>
+<p class="small muted">High-impact data today: 10:00 AM ET ISM Manufacturing + JOLTS.<br>Flat by 4 PM ET, no overnight holds.</p></section></main></body></html>
