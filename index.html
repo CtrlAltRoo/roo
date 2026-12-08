@@ -1,196 +1,276 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Daily Futures Report</title><style>
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daily Futures Report — EOD Mon Dec 7, 2026</title>
+<style>
 :root{--bg:#0d1117;--surface:#161b22;--surface2:#1c2128;--border:#30363d;--text:#e6edf3;--text-muted:#8b949e;--blue:#388bfd;--green:#3fb950;--red:#f85149;--yellow:#d29922;--purple:#bc8cff}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 -apple-system,Segoe UI,Roboto,monospace}
-header{position:sticky;top:0;z-index:9;background:var(--surface);border-bottom:1px solid var(--border);padding:10px 16px}
-header h1{margin:0;font-size:18px}header .meta{color:var(--text-muted);font-size:12px}
-main{max-width:1100px;margin:0 auto;padding:16px}
-section{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:14px 16px;margin:0 0 16px}
-h2{margin:0 0 10px;font-size:17px;color:var(--blue)}h3{font-size:15px;margin:12px 0 6px}h4{margin:0 0 6px;font-size:14px}
-.alert.flip-confirm{background:#0d2018;border:2px solid var(--green)}
-table{width:100%;border-collapse:collapse;font-size:13px;display:block;overflow-x:auto}
-th,td{border:1px solid var(--border);padding:6px 8px;text-align:left;vertical-align:top}th{background:var(--surface2);color:var(--text-muted)}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.wide{grid-column:1/-1}
-.card,.setup{background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:10px 12px}
-.setups{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
-.setup h3{margin:0 0 4px;font-size:14px;color:var(--purple)}.setup ul{margin:0;padding-left:16px;font-size:12.5px}
-.badge,.tag{display:inline-block;padding:1px 7px;border-radius:10px;font-size:11px;border:1px solid var(--border);color:var(--text-muted)}
-.badge.green{color:var(--green);border-color:var(--green)}.badge.yellow,.tag{color:var(--yellow);border-color:var(--yellow)}
-.badge.red{color:var(--red);border-color:var(--red)}.badge.blue{color:var(--blue);border-color:var(--blue)}
-.up{color:var(--green)}.down{color:var(--red)}.muted{color:var(--text-muted)}.small{font-size:12px}
-footer{color:var(--text-muted);font-size:12px;text-align:center;padding:16px}
-@media(max-width:700px){.grid2{grid-template-columns:1fr}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+header{position:sticky;top:0;z-index:10;background:var(--surface);border-bottom:1px solid var(--border);padding:10px 16px}
+header h1{margin:0;font-size:18px}
+header .meta{color:var(--text-muted);font-size:12.5px}
+header .meta b{color:var(--text)}
+.ed{display:inline-block;background:#1a2a4a;color:#388bfd;border:1px solid #388bfd;border-radius:10px;padding:1px 9px;font-size:11.5px;font-weight:700;margin-left:6px;vertical-align:middle}
+main{max-width:1180px;margin:0 auto;padding:16px}
+section{margin:0 0 26px}
+h2{font-size:17px;border-bottom:1px solid var(--border);padding-bottom:6px;margin:0 0 12px}
+h3{font-size:14.5px;margin:14px 0 8px;color:var(--blue)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:12px 14px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:820px){.grid2,.grid3{grid-template-columns:1fr}}
+.tbl{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;background:var(--surface)}
+th,td{border:1px solid var(--border);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:var(--surface2);color:var(--text-muted);font-weight:600}
+.badge{display:inline-block;padding:1px 8px;border-radius:10px;font-size:11.5px;font-weight:600;border:1px solid}
+.b-acc{color:var(--green);border-color:var(--green)}.b-man{color:var(--yellow);border-color:var(--yellow)}
+.b-dis{color:var(--red);border-color:var(--red)}.b-re{color:var(--blue);border-color:var(--blue)}
+.hi{color:var(--red);border-color:var(--red)}.mh{color:var(--yellow);border-color:var(--yellow)}.md{color:var(--blue);border-color:var(--blue)}
+.up{color:var(--green)}.dn{color:var(--red)}.fl{color:var(--yellow)}
+.alert{background:#2d1e00;border:2px solid var(--yellow);border-radius:8px;padding:14px 16px}
+.alert .tag{color:var(--yellow);font-weight:800;letter-spacing:.5px}
+.trap{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--purple);border-radius:8px;padding:12px 14px;margin-bottom:10px}
+.trap dt{color:var(--text-muted);font-size:12px;text-transform:uppercase;margin-top:6px}
+.trap dd{margin:0}
+.blk{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:12px 14px;margin-bottom:12px}
+.blk h3{margin-top:0}
+.setup{background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:9px 11px;margin:8px 0}
+.setup ul{margin:4px 0 0;padding-left:18px}
+.note{color:var(--text-muted);font-size:12.5px}
+.L{color:var(--green);font-weight:700}.S{color:var(--red);font-weight:700}
+.top-setups .setup{margin:0}
+footer{color:var(--text-muted);font-size:12px;border-top:1px solid var(--border);padding:14px 16px;text-align:center}
 </style></head><body>
-<header><h1>📈 Daily Futures Trading Report</h1><div class="meta">Tuesday, December 1, 2026 · Last updated: Tuesday, December 1, 2026 at 8:41 AM ET</div><div class="meta">Levels on front-month futures: NQ Dec 26 (NQZ26), ES Dec 26 (ESZ26)</div></header><main>
-<section><h2>🎯 Today's Setups (Micros)</h2><p class="muted small">Levels: NQ Dec 26 (NQZ26) last 27,240.25 · ES Dec 26 (ESZ26) last 7,382.75 · CL Jan 27 last 84.66 · GC last 3,684.20 — as of 8:41 AM ET, Dec 1, 2026</p><div class="setups"><div class="setup"><h3>MGC Long <span class="tag">conditional</span></h3><ul>
-<li><b>Window:</b> 8:20–11:00 ET</li>
-<li><b>Trigger:</b> SSL sweep below 3,665 (prior settle), then 5m MSS back above 3,675</li>
-<li><b>Entry:</b> FVG CE ~3,670</li>
-<li><b>Stop:</b> 3,655</li>
-<li><b>Target 1:</b> 3,700</li>
-<li><b>Target 2:</b> 3,720</li>
-<li><b>Invalid if:</b> 15m close below 3,650, or 11:00 ET</li></ul></div>
-<div class="setup"><h3>MCL Long <span class="tag">conditional</span></h3><ul>
-<li><b>Window:</b> 9:00–11:00 ET</li>
-<li><b>Condition:</b> Only if CL holds above 83.50 through the 9:00 pit open</li>
-<li><b>Trigger:</b> Pullback into 83.80–84.00, then 1m CISD up</li>
-<li><b>Entry:</b> 84.00</li>
-<li><b>Stop:</b> 83.40</li>
-<li><b>Target 1:</b> 85.00</li>
-<li><b>Target 2:</b> 85.60</li>
-<li><b>Invalid if:</b> Trades below 83.40, or 11:00 ET</li></ul></div>
-<div class="setup"><h3>MNQ Long</h3><ul>
-<li><b>Window:</b> 9:30–11:00 ET</li>
-<li><b>Trigger:</b> SSL sweep below 27,100 (prior settle), then 5m MSS back above 27,160</li>
-<li><b>Entry:</b> OTE / FVG CE ~27,140</li>
-<li><b>Stop:</b> 27,060</li>
-<li><b>Target 1:</b> 27,300</li>
-<li><b>Target 2:</b> 27,400</li>
-<li><b>Invalid if:</b> 15m close below 27,000, or 11:00 ET</li></ul></div>
-<div class="setup"><h3>MNQ Silver Bullet (either side) <span class="tag">conditional</span></h3><ul>
-<li><b>Window:</b> 9:50–10:10 ET</li>
-<li><b>Condition:</b> No entry before the 10:00 ISM/JOLTS print; trade the first FVG left by the post-print displacement</li>
-<li><b>Trigger:</b> Displacement + MSS on 1m after 10:00</li>
-<li><b>Entry:</b> FVG CE</li>
-<li><b>Stop:</b> Beyond the displacement swing (max 40 pts)</li>
-<li><b>Target 1:</b> Long 27,300 / Short 27,100</li>
-<li><b>Invalid if:</b> No FVG by 10:10</li></ul></div>
-<div class="setup"><h3>MES Short</h3><ul>
-<li><b>Window:</b> 10:00–11:30 ET</li>
-<li><b>Trigger:</b> BSL run above 7,400 on the data, then 5m MSS below 7,385</li>
-<li><b>Entry:</b> OTE ~7,395</li>
-<li><b>Stop:</b> 7,415</li>
-<li><b>Target 1:</b> 7,365</li>
-<li><b>Target 2:</b> 7,350</li>
-<li><b>Invalid if:</b> 15m acceptance above 7,420, or 11:30 ET</li></ul></div>
-</div><p class="muted small">High-impact today: 10:00 ET ISM Manufacturing + JOLTS · Huang House testimony (closed-door, all day). Flat by 4 PM ET, no overnight holds.</p></section>
-<section class="alert flip-confirm">
-<h2>🚨 After-Hours / Overnight Alert — <span class="badge green">NARRATIVE CONFIRMED</span> <span class="badge yellow">(oil caveat)</span></h2>
-<p><b>At Monday's close the market believed:</b> the November tech flush (~-10% for the sector) is over; Friday's half-day breadth thrust (strongest NYSE up-volume since Aug 2025) plus Monday's follow-through (Nasdaq Composite +1.45%, S&amp;P +0.65%) = a December relief rally, with a 25bp Fed <i>hike</i> on Dec 9 already fully priced (~99% FedWatch).</p>
-<p><b>What happened overnight:</b> Futures extended — NQ 27,240.25 (+139.75, +0.52%), ES 7,382.75 (+31.75, +0.43%). Asia opened December higher. But energy is the tell: WTI Jan 27 +2.74% to 84.66 on Iranian drone/missile attacks on Hormuz shipping, Houthi strikes on Saudi energy infrastructure (Jeddah port, Eastern Province gas), and OPEC+ failing to agree output over the weekend. 10Y yield ~4.92–4.98%.</p>
-<p><b>Bias impact:</b> Equity relief narrative intact into ISM/JOLTS (10:00 ET) — but higher oil = higher prices-paid = hawkish Fed. NQ/ES: bullish bias, buy discount only, fade premium spikes above BSL. CL: bullish, but headline-driven — expect stop-runs both sides. GC: mild bid on war risk, capped by 5% yields. Jensen Huang's closed-door House testimony today is an NQ headline wildcard.</p>
+<header>
+<h1>📈 Daily Futures Trading Report <span class="ed">EOD EDITION</span></h1>
+<div class="meta"><b>Monday, December 7, 2026</b> · Last updated: Monday, December 7, 2026 at 8:32 PM ET (Globex quotes as of ~8:25 PM ET)</div>
+<div class="meta">Levels on front-month futures: <b>NQ Mar 27 (NQH27)</b>, <b>ES Mar 27 (ESH27)</b> — ROLL WEEK: Dec 26 (NQZ26/ESZ26) expires Fri Dec 18, roll ≈ Thu Dec 10. Setups are built on March. Dec equivalents: NQZ26 ≈ NQH27 − 282 · ESZ26 ≈ ESH27 − 66. CL Jan 27 · GC Feb 27 · SI Mar 27 · BTC Dec 26.</div>
+</header>
+<main>
+
+<section class="top-setups">
+<h2>🎯 Setups for Tuesday, December 8, 2026 (Micros · flat by 4 PM ET)</h2>
+<p class="note">Levels: NQH27 last 26,765.25 · ESH27 last 7,289.50 · CL Jan 27 last 81.12 · GC Feb 27 last 3,803.0 (~8:25 PM ET). Full detail in Section 7 and setups.html.</p>
+<div class="grid3">
+<div class="setup"><b>MNQ <span class="L">Long</span></b> · 9:30–11:30<br>Sweep PDL 26,662 → MSS ↑ + CISD · Entry ~26,700 (FVG CE) · Stop 26,590 · T1 26,850.75 · T2 26,950</div>
+<div class="setup"><b>MNQ <span class="S">Short</span></b> · 9:30–11:30<br>Judas into 26,950–27,045 (RTH high + bearish FVG) → MSS ↓ · Entry 26,975 · Stop 27,090 · T1 26,773 · T2 26,662</div>
+<div class="setup"><b>MES <span class="L">Long</span> (SMT)</b> · 9:30–11:00<br>NQ takes 26,662 while ES holds 7,276 → MSS &gt;7,300 · Entry 7,295 · Stop 7,270 · T1 7,320 · T2 7,343.5</div>
+<div class="setup"><b>MES <span class="S">Short</span></b> · 9:30–11:30<br>Raid of 7,343.5 RTH high → CISD ↓ · Entry 7,338 · Stop 7,356 · T1 7,297.25 · T2 7,276</div>
+<div class="setup"><b>MCL <span class="S">Short</span></b> · 9:00–11:30<br>Retrace into 82.40–82.70 OTE → MSS ↓ · Entry 82.55 · Stop 83.00 · T1 81.18 · T2 80.80</div>
+<div class="setup"><b>MGC <span class="L">Long</span></b> · 8:30–11:00<br>Sweep &lt;3,771.6 → MSS ↑ · Entry 3,785 · Stop 3,765 · T1 3,820.9 · T2 3,847.8</div>
+</div>
 </section>
 
-<section><h2>🎭 Manipulation Detection</h2>
-<h3>A. Sentiment Readings</h3>
-<table><tr><th>Gauge</th><th>Reading</th><th>Interpretation</th></tr>
-<tr><td>AAII (wk ending Nov 26)</td><td>Bull 37.1% / Bear 45.4% / Neutral 17.5% (spread -8.3)</td><td>Bears above average 42 straight weeks. Retail still defensive into a bounce — fuel for higher prices (shorts need to cover).</td></tr>
-<tr><td>CNN Fear &amp; Greed</td><td>~25 (Fri), up from 18.6; "Extreme Fear"</td><td>Recovering from extreme lows. Historically a contrarian buy zone — but rallies from here trap late longs once it reaches neutral.</td></tr>
-<tr><td>Put/Call (Cboe)</td><td>Equity 10-day avg 0.65; total 9-day avg 0.97 (95th pct since Jan 2025)</td><td>Heavy index hedging = put-wall support underneath. As hedges unwind, dealers buy futures → upward drift.</td></tr>
-<tr><td>Other</td><td>NAAIM 54.5; II bull/bear 1.13; CCC spreads widest since 2020</td><td>Managers under-exposed; credit is NOT confirming the equity bounce. Divergence worth respecting.</td></tr>
-<tr><td>COT (CL/GC)</td><td>Unavailable this run</td><td>No verified figure found — not used.</td></tr></table>
+<section>
+<h2>🚨 EOD Alert</h2>
+<div class="alert">
+<div class="tag">EOD ALERT — OVERNIGHT RISK</div>
+<p><b>What happened at the close:</b> Tech-led liquidation. Nasdaq Composite −1.49%, S&amp;P 500 −1.02% (narrative only). Nvidia −6% after delaying its quarterly filing and flagging possible material weaknesses in internal controls; Tesla −10.7% after ending SpaceX merger talks; Micron −7.7%, Sandisk −12%. Futures: NQH27 settled ~26,773 (−455 from Fri, −2.2%), day range 27,410 → 26,662 — a Sunday-night gap-up that fully reversed (classic Judas). ESH27 ~7,297.25 (−75), range 7,398.25 → 7,276. VIX 23.26 (+7.3%), 10Y 5.00%.</p>
+<p><b>Oil/metal:</b> WTI settled 81.59 (−1.56), Brent 89.89 (−1.74), third straight loss on surplus talk despite fresh Hormuz tanker strikes. CL ran to 84.86 in London then dumped to 81.18 in RTH. Gold Feb held 3,771.6 low and closed near 3,805.</p>
+<p><b>Overnight watch:</b> Globex holding just above PDLs (NQH27 low 26,698 vs PDL 26,662; ESH27 low 7,278.5 vs PDL 7,276). Any Nvidia filing/DOJ headline, a Gulf tanker strike, or USD/JPY intervention (&gt;160) can hit those stops before London. Tuesday is the pre-FOMC (Wed 2:00 PM) / pre-CPI (Thu 8:30 AM) session — expect range expansion to be faded.</p>
+<p><b>Overnight hold warning:</b> No overnight holds. Two binary events (FOMC, CPI) sit inside 36 hours; any carry is unhedged event risk.</p>
+</div>
+</section>
 
-<h3>B. Narrative Traps</h3>
+<section>
+<h2>🎭 Manipulation Detection</h2>
 <div class="grid2">
-<div class="card"><h4>Trap 1: "The Fed hike is priced, so it's bullish"</h4>
-<p><b>Narrative:</b> 99% odds = no surprise, risk-on.</p>
-<p><b>Reality Check:</b> The rate is priced — the dot plot/SEP is not. Oil +2.7% feeds ISM prices paid (prior 75.2) and a hawkish path.</p>
-<p><b>ICT Read:</b> Premarket bid into data = engineered BSL above 27,300 NQ / 7,400 ES.</p>
-<p><b>Exploit:</b> MES short after a run above 7,400 + MSS below 7,385; T 7,365/7,350.</p></div>
-<div class="card"><h4>Trap 2: "War = buy oil at any price"</h4>
-<p><b>Narrative:</b> Hormuz attacks + OPEC+ disarray → $90 crude.</p>
-<p><b>Reality Check:</b> Mid-Nov oil fell hard on peace headlines; headline premium reverses fast.</p>
-<p><b>ICT Read:</b> Gap-up opens above 85.00 BSL are distribution candidates; buy only the discount.</p>
-<p><b>Exploit:</b> MCL long only from 83.80–84.00 after CISD; no chasing above 85.00.</p></div>
-<div class="card"><h4>Trap 3: "Tech is back"</h4>
-<p><b>Narrative:</b> NQ relief rally after a ~10% November drop.</p>
-<p><b>Reality Check:</b> Huang testimony (House today, Senate Thu), China export-risk advisory, CCC spreads blowing out.</p>
-<p><b>ICT Read:</b> Watch NQ vs ES SMT: if ES makes a new high and NQ fails, distribution.</p>
-<p><b>Exploit:</b> Longs only after an SSL sweep of 27,100; tighten if NQ diverges.</p></div></div>
-
-<h3>C. What Smart Money Appears to Be Doing</h3>
+<div class="card"><h3>Narrative into the close</h3>
+<p>"AI trade is breaking — Nvidia governance crisis + Tesla deal collapse." Headlines are real, but price stopped at the <b>equilibrium</b> of the Nov–Dec dealing range (NQH27 25,300 → 28,095, EQ ≈ 26,698; ESH27 7,047.75 → 7,508, EQ ≈ 7,278). Selling at EQ into two event days is late. Verdict: <span class="badge b-man">Partly a trap</span> — the trend is down (daily MSS), but chasing shorts at EQ before FOMC is where retail gets squeezed.</p>
+<p>Conflicting Fed stories: AP copy says the Fed "leans toward a cut"; CME FedWatch (Dec 4) priced ~95% for a 25 bp <b>hike</b> to 4.00–4.25%. Mixed messaging = liquidity both ways.</p></div>
+<div class="card"><h3>Sentiment &amp; positioning</h3>
 <ul>
-<li><b>NQ/ES:</b> Covering hedges into strength (falling put/call), not chasing. They need retail to buy the open above BSL to distribute.</li>
-<li><b>CL:</b> Holding a war premium but with OPEC+ meeting Sunday, likely to fade spikes and re-buy pullbacks.</li>
-<li><b>GC:</b> Steady accumulation on dips despite ~5% 10Y — geopolitical hedge demand.</li>
-<li><b>BTC:</b> Spot ~60.8k recovering +3% with risk; follower, not leader. Futures quote unavailable.</li>
-</ul></section>
+<li>CNN Fear &amp; Greed: last confirmed 32 (Fear) early Dec; today's selloff likely pushed it lower (not re-checked).</li>
+<li>AAII / CFTC COT: not refreshed this run — treat as unknown.</li>
+<li>VIX 23.26 — elevated, consistent with event-week hedging.</li>
+<li><b>Institutional read:</b> Sunday gap-up to 27,410 sold all day = distribution of overnight longs into liquidity; RTH low 26,662 printed at 1:00 PM and the last 3 hours held — buying (or short covering) at EQ into the close.</li>
+</ul></div>
+</div>
+<h3>Narrative traps for Tuesday, December 8, 2026</h3>
+<div class="trap"><b>Trap 1 — "AI crash, sell everything at the open"</b><dl>
+<dt>Setup</dt><dd>Gap/early push below PDL 26,662 (NQH27) on Nvidia headlines, shorts pile in at discount.</dd>
+<dt>Exploit</dt><dd>Let SSL at 26,662 get taken, wait for bullish MSS + CISD on 5m, long the FVG CE (~26,700), stop 26,590, targets 26,850.75 / 26,950. Flat by 11:30.</dd></dl></div>
+<div class="trap"><b>Trap 2 — "Oil surplus, crude to the 70s"</b><dl>
+<dt>Setup</dt><dd>CL already −3 from London high; tanker attacks escalating off UAE. Chasing shorts below 80.80 is low R:R.</dd>
+<dt>Exploit</dt><dd>Only short premium retraces (82.40–82.70) with MSS; if 80.80 sweeps and reclaims with MSS ↑, the squeeze target is 81.59 settle.</dd></dl></div>
+<div class="trap"><b>Trap 3 — "Hike is priced, buy the dip into FOMC"</b><dl>
+<dt>Setup</dt><dd>Early Tuesday bounce toward 26,950–27,045 sold as "pre-Fed relief".</dd>
+<dt>Exploit</dt><dd>Fade the Judas into the bearish FVG/RTH high with CISD ↓; target settle 26,773 and PDL 26,662.</dd></dl></div>
+</section>
 
-<section><h2>🌍 Geopolitical Watchlist</h2>
-<table><tr><th>Event</th><th>Status</th><th>Affected Assets</th><th>Bias Shift</th></tr>
-<tr><td>Iran attacks on Strait of Hormuz shipping</td><td>🔴 Escalating</td><td>CL, Brent, GC, Energy, Defense</td><td>CL ↑, GC ↑, equities headline risk ↓</td></tr>
-<tr><td>Houthi strikes on Saudi energy (Jeddah, Eastern Province)</td><td>🔴 Active</td><td>CL, Brent</td><td>Supply risk premium ↑</td></tr>
-<tr><td>OPEC+ no output deal; meets Sun Dec 6 (first without UAE)</td><td>🟡 Unresolved</td><td>CL, Energy</td><td>Volatility ↑; weekend gap risk</td></tr>
-<tr><td>Nvidia/Huang testimony (House today, Senate Thu) — chip exports, China spy case</td><td>🟡 Pending</td><td>NQ, Semis</td><td>NQ headline risk ↓</td></tr>
-<tr><td>US advisory: China riskier for business; Section 301 tariff hearings from Jan 25</td><td>🟡 Simmering</td><td>NQ, ES, Industrials</td><td>Mild ↓</td></tr>
-<tr><td>Russia–Ukraine peace talk headlines</td><td>🟢 Background</td><td>CL, GC</td><td>Peace headlines = CL ↓</td></tr></table></section>
+<section>
+<h2>🌍 Geopolitical Watchlist</h2>
+<div class="tbl"><table>
+<tr><th>Theme</th><th>Status (Dec 7)</th><th>Assets</th><th>Overnight risk</th></tr>
+<tr><td>US–Iran war / Strait of Hormuz</td><td>UKMTO: projectile hit a tanker in Hormuz (crew safe). ~6 possible tanker attacks off UAE in 48h incl. Fujairah/Khor Fakkan anchorages.</td><td>CL, Brent, GC</td><td><span class="badge hi">High</span> — headline spike risk vs. surplus narrative</td></tr>
+<tr><td>Gulf supply recovery</td><td>Nov Gulf loadings &gt;80% of pre-war (Vortexa). IEA sees Q4 surplus. Aramco cut Jan Arab Light to Asia by $1.</td><td>CL, Brent</td><td><span class="badge md">Medium</span> — caps rallies</td></tr>
+<tr><td>Nvidia / China chips</td><td>Delayed 10-Q, possible control weaknesses; DOJ subpoenas over chip smuggling.</td><td>NQ, ES</td><td><span class="badge hi">High</span> — after-hours headlines</td></tr>
+<tr><td>Yen / USD</td><td>USD/JPY above 160; Tokyo intervention risk. Dollar on a 6-week winning run.</td><td>NQ, GC, BTC</td><td><span class="badge mh">Medium-High</span> — Asia-session shock</td></tr>
+<tr><td>US funding deadline</td><td>Government funding expires Fri Dec 11.</td><td>ES, GC</td><td><span class="badge md">Medium</span> — builds into Thu/Fri</td></tr>
+<tr><td>Crypto</td><td>BTC nearly hit $40K over the weekend; CME BTC Dec ~46,955.</td><td>BTC, NQ beta</td><td><span class="badge md">Medium</span></td></tr>
+</table></div>
+</section>
 
-<section><h2>📅 Upcoming News Events — High &amp; Medium Impact</h2>
-<table><tr><th>Date/Time (ET)</th><th>Event</th><th>Impact</th><th>Assets</th><th>Why It Matters</th></tr>
-<tr><td>Tue Dec 1, 9:45 AM</td><td>S&amp;P Global Mfg PMI (final)</td><td><span class="badge blue">Medium</span></td><td>ES, NQ</td><td>Warm-up to ISM.</td></tr>
-<tr><td>Tue Dec 1, 10:00 AM</td><td>ISM Manufacturing (cons ~54.9, prior 55.5) + Prices Paid (prior 75.2)</td><td><span class="badge red">High</span></td><td>ES, NQ, GC, CL</td><td>Prices paid with oil rising = hawkish-dot fuel. Kills the Silver Bullet's first 10 min — wait for the post-print FVG.</td></tr>
-<tr><td>Tue Dec 1, 10:00 AM</td><td>JOLTS (Oct; cons ~7.4M, prior 7.52M)</td><td><span class="badge red">High</span></td><td>ES, NQ</td><td>Same timestamp as ISM — double catalyst, wide candles.</td></tr>
-<tr><td>Tue Dec 1, all day</td><td>Huang closed-door House testimony</td><td><span class="badge yellow">Med-High</span></td><td>NQ</td><td>Leaks = unscheduled NQ displacement.</td></tr>
-<tr><td>Tue Dec 1, 4:30 PM</td><td>API crude inventories</td><td><span class="badge blue">Medium</span></td><td>CL</td><td>After-hours CL move; no day-trade impact.</td></tr>
-<tr><td>Wed Dec 2, 8:15 AM</td><td>ADP Employment (cons ~75–80K)</td><td><span class="badge yellow">Med-High</span></td><td>ES, NQ, GC</td><td>NFP preview; sets Wednesday's open liquidity.</td></tr>
-<tr><td>Wed Dec 2, 10:30 AM</td><td>EIA Crude Inventories</td><td><span class="badge red">High</span></td><td>CL</td><td>Classic CL stop-run event — no MCL entries 10:25–10:35.</td></tr>
-<tr><td>Wed Dec 2, after close</td><td>Salesforce, Snowflake earnings</td><td><span class="badge blue">Medium</span></td><td>NQ</td><td>Software sentiment overnight.</td></tr>
-<tr><td>Thu Dec 3, 8:30 AM</td><td>Initial Jobless Claims</td><td><span class="badge blue">Medium</span></td><td>ES, NQ</td><td>Labor softness check before NFP.</td></tr>
-<tr><td>Thu Dec 3, 10:00 AM</td><td>ISM Services (cons 54.6) + Factory Orders</td><td><span class="badge red">High</span></td><td>ES, NQ</td><td>Services prices = inflation stickiness read.</td></tr>
-<tr><td>Thu Dec 3, TBA</td><td>Huang public Senate Banking testimony</td><td><span class="badge yellow">Med-High</span></td><td>NQ</td><td>Live headlines — reduce NQ size during it.</td></tr>
-<tr><td>Fri Dec 4, 8:30 AM</td><td>November Nonfarm Payrolls (cons ~90K, UR 4.1%, AHE +0.3%)</td><td><span class="badge red">High</span></td><td>All</td><td>Last major print before FOMC. Flat before 8:30.</td></tr>
-<tr><td>Fri Dec 4, 10:00 AM</td><td>UMich Sentiment prelim (cons 53.8)</td><td><span class="badge blue">Medium</span></td><td>ES, GC</td><td>Inflation expectations component.</td></tr>
-<tr><td>Fri Dec 4, 1:00 PM</td><td>Baker Hughes Rig Count</td><td><span class="badge blue">Medium</span></td><td>CL</td><td>Minor.</td></tr>
-<tr><td>Sun Dec 6</td><td>OPEC+ meeting (2027 policy)</td><td><span class="badge red">High</span></td><td>CL</td><td>Weekend gap risk — no CL carry Friday.</td></tr>
-<tr><td>Wed Dec 9, 2:00 PM</td><td>FOMC decision + SEP/dots (25bp hike ~priced)</td><td><span class="badge red">High</span></td><td>All</td><td>Fed in blackout since Nov 28 — no Fed speakers this week.</td></tr></table></section>
+<section>
+<h2>📅 Upcoming News Events — High &amp; Medium Impact</h2>
+<div class="tbl"><table>
+<tr><th>Date/Time (ET)</th><th>Event</th><th>Impact</th><th>Assets in Play</th><th>Why It Matters</th></tr>
+<tr><td>Tue Dec 8 · 6:00 AM</td><td>NFIB Small Business Optimism (Nov)</td><td><span class="badge md">Medium</span></td><td>ES, NQ</td><td>Pricing/hiring plans; early tone setter.</td></tr>
+<tr><td>Tue Dec 8 · 8:30 AM (typical)</td><td>Trade Balance (Oct) — record imports expected</td><td><span class="badge md">Medium</span></td><td>ES, NQ, DXY</td><td>Q4 GDP tracking; dollar.</td></tr>
+<tr><td>Tue Dec 8 · 12:00 PM (typical)</td><td>EIA Short-Term Energy Outlook (Dec)</td><td><span class="badge mh">Medium-High</span></td><td>CL, Brent</td><td>Surplus forecast vs. Hormuz disruption.</td></tr>
+<tr><td>Tue Dec 8 · intraday</td><td>Treasury buyback (20Y–30Y)</td><td><span class="badge md">Medium</span></td><td>ZB, NQ</td><td>Long-end liquidity with 10Y at 5%.</td></tr>
+<tr><td>Tue Dec 8 · 4:30 PM</td><td>API crude inventories · SailPoint earnings AMC</td><td><span class="badge md">Medium</span></td><td>CL · NQ</td><td>After the cash close — no impact on flat-by-4 trades.</td></tr>
+<tr><td>Wed Dec 9 · 10:30 AM</td><td>EIA Crude Oil Inventories</td><td><span class="badge mh">Medium-High</span></td><td>CL</td><td>Weekly supply; CL volatility window.</td></tr>
+<tr><td>Wed Dec 9 · 2:00 PM / 2:30 PM</td><td>FOMC decision + SEP/dots · Warsh presser</td><td><span class="badge hi">High</span></td><td>All</td><td>~95% priced for +25 bp to 4.00–4.25%; 2027 dots (≈2 more hikes expected) and dissents (Waller for 50) drive the move.</td></tr>
+<tr><td>Wed Dec 9 · AMC</td><td>Broadcom (AVGO) earnings</td><td><span class="badge hi">High</span></td><td>NQ</td><td>AI-semi sentiment after Nvidia hit.</td></tr>
+<tr><td>Thu Dec 10 · 8:30 AM</td><td>CPI (Nov) + Real Earnings · Jobless Claims</td><td><span class="badge hi">High</span></td><td>All</td><td>Headline exp. 3.7% y/y, core 2.9% (m/m 0.0% / +0.2%).</td></tr>
+<tr><td>Thu Dec 10</td><td>NQ/ES roll date (Dec → Mar)</td><td><span class="badge md">Medium</span></td><td>NQ, ES</td><td>Volume migrates to H27; levels jump by the basis.</td></tr>
+<tr><td>Thu Dec 10 · 10:30 AM</td><td>EIA Natural Gas Storage</td><td><span class="badge md">Medium</span></td><td>NG</td><td>Weekly.</td></tr>
+<tr><td>Fri Dec 11</td><td>US government funding deadline · Baker Hughes rig count (1:00 PM)</td><td><span class="badge mh">Medium-High</span></td><td>ES, GC, CL</td><td>Shutdown risk headlines.</td></tr>
+<tr><td>This week (dates TBC)</td><td>Costco, Adobe, Synopsys earnings; Existing Home Sales; Treasury budget</td><td><span class="badge md">Medium</span></td><td>NQ, ES</td><td>Single-name gaps into the index.</td></tr>
+<tr><td>Mon Dec 14 · AMC</td><td>Oracle (ORCL) earnings</td><td><span class="badge mh">Medium-High</span></td><td>NQ</td><td>AI capex read-through.</td></tr>
+<tr><td>Tue Dec 15 · 8:30 AM</td><td>PPI (Nov)</td><td><span class="badge hi">High</span></td><td>All</td><td>Pipeline inflation post-FOMC.</td></tr>
+<tr><td>Thu Dec 17 · 8:30 AM</td><td>Import/Export Prices · Jobless Claims</td><td><span class="badge md">Medium</span></td><td>ES, DXY</td><td>Inflation follow-through.</td></tr>
+<tr><td>Fri Dec 18</td><td>Quad witching / Dec equity futures expiry</td><td><span class="badge hi">High</span></td><td>NQ, ES</td><td>Pinning and late-day volatility.</td></tr>
+</table></div>
+</section>
 
-<section><h2>🧠 ICT Market Phase Assessment</h2>
+<section>
+<h2>🧠 ICT Market Phase Assessment</h2>
 <div class="grid2">
-<div class="card"><h4>NQ (Dec 26 · NQZ26) — 27,240.25 <span class="badge yellow">Manipulation</span></h4>
-<p>Premarket is bid above the 27,100 prior settle, building BSL at 27,300/27,400 into the 10:00 data. Ideal bullish delivery is a Judas dip into 27,100 (SSL) then MSS higher toward 27,400; failure to reclaim 27,000 after the print = CISD down toward 26,850. Watch SMT vs ES.</p></div>
-<div class="card"><h4>ES (Dec 26 · ESZ26) — 7,382.75 <span class="badge blue">Re-Accumulation</span></h4>
-<p>Holding above the 7,351 prior settle and Friday's ~7,303 reference after the breadth thrust. 7,400 is the obvious BSL; 7,350 SSL is the discount draw. Bias up while 7,330 holds; acceptance above 7,420 opens 7,450.</p></div>
-<div class="card"><h4>WTI Crude (Jan 27 · CLF27) — 84.66 <span class="badge yellow">Manipulation</span></h4>
-<p>+2.26 on headlines; 85.00 BSL sits just above. Premium above 85.00 is where war-premium longs get distributed into. Discount FVG 83.80–84.00; prior settle 82.40 is the full retrace target if headlines cool.</p></div>
-<div class="card"><h4>Gold (front · GC=F) — 3,684.20 <span class="badge green">Accumulation</span></h4>
-<p>+18.40 on war bid despite ~4.95% 10Y. Prior settle 3,665.80 = SSL; 3,700 round BSL then 3,720. Buy sweeps of 3,665 with MSS; below 3,650 invalidates.</p></div>
-<div class="card"><h4>Silver (SI=F) — <span class="muted">unavailable</span> <span class="badge">n/a</span></h4>
-<p>Front-month quote could not be fetched reliably this run (Yahoo page stale). No levels issued. Follow GC direction for bias only.</p></div>
-<div class="card"><h4>BTC (CME BTC=F) — <span class="muted">unavailable</span> <span class="badge green">Accumulation</span></h4>
-<p>CME futures quote unavailable; spot BTC ~60,836 (+2.95%) is context only — not a trade level. Recovering with risk assets; no CME levels issued.</p></div></div></section>
+<div class="card"><h3>NQ Mar 27 (NQH27) — last 26,765.25</h3>
+<p><span class="badge b-dis">Distribution → Markdown</span> HTF bearish MSS: Dec 3 high 28,095 failed, Dec 4 low 27,114.25 broken. Sunday Judas to 27,410 reversed ~750 pts.</p>
+<ul>
+<li><b>PDH / PDL (Dec 7):</b> 27,410.00 / 26,662.00 · settle ~26,773</li>
+<li><b>RTH Dec 7:</b> O 26,879.75 · H 26,950 · L 26,662 · C 26,772.5</li>
+<li><b>Prior-week H/L:</b> 28,095.00 / 27,073.50</li>
+<li><b>BSL:</b> 26,850.75 (Globex high), 26,950 (RTH high), 27,240.75 (London high), 27,410 (PDH)</li>
+<li><b>SSL:</b> 26,662 (PDL), 26,322.75 / 26,300 (Nov 27 / Nov 24 lows)</li>
+<li><b>Bearish FVG:</b> ≈27,003–27,045 (7:00–7:30 AM displacement, Dec-basis converted) · <b>Bearish OB:</b> ≈27,085–27,180</li>
+<li><b>Dealing range:</b> 25,300 → 28,095, EQ ≈ 26,698 — price sits at EQ. Premium &gt;26,700 favors shorts on retrace; deep discount below 26,300.</li>
+<li><b>Bias Tue:</b> Neutral-bearish; expect pre-FOMC range 26,600–27,050. Trade the sweeps, not the middle.</li>
+</ul></div>
+<div class="card"><h3>ES Mar 27 (ESH27) — last 7,289.50</h3>
+<p><span class="badge b-dis">Distribution → Markdown</span> Lower high at 7,398.25 vs 7,508 (Dec 2); MSS below 7,345.75.</p>
+<ul>
+<li><b>PDH / PDL (Dec 7):</b> 7,398.25 / 7,276.00 · settle ~7,297.25</li>
+<li><b>RTH Dec 7:</b> O 7,335.25 · H 7,343.5 · L 7,276 · C 7,297.25</li>
+<li><b>Prior-week H/L:</b> 7,508.00 / 7,345.75</li>
+<li><b>BSL:</b> 7,306.5 (Globex high), 7,333.5–7,343.5 (pre-NY low / RTH high), 7,387 (London high)</li>
+<li><b>SSL:</b> 7,276 (PDL), 7,256.75 (Nov 27 low), 7,213.5 (Nov 24 low)</li>
+<li><b>Dealing range:</b> 7,047.75 → 7,508, EQ ≈ 7,278 — PDL ≈ EQ.</li>
+<li><b>SMT watch:</b> If NQ breaks 26,662 and ES holds 7,276 (or vice versa) = SMT divergence; trade the stronger index for the reversal.</li>
+</ul></div>
+<div class="card"><h3>CL Jan 27 — last 81.12</h3>
+<p><span class="badge b-dis">Markdown</span> London high 84.86 → RTH low 81.18; Globex low 80.80. Settle 81.59. OTE for shorts 82.40–82.70; BSL 83.63 (RTH high). SSL 80.80.</p></div>
+<div class="card"><h3>GC Feb 27 — last 3,803.0</h3>
+<p><span class="badge b-acc">Accumulation / range</span> Day range 3,847.8 → 3,771.6, closed upper half; Globex 3,786.6–3,820.9. BSL 3,820.9 / 3,847.8, SSL 3,771.6.</p></div>
+</div>
+</section>
 
-<section><h2>🏦 Sector Assessment</h2>
-<table><tr><th>Sector</th><th>Move Likelihood</th><th>Bias</th><th>Reasoning</th></tr>
-<tr><td>Energy</td><td>High</td><td>↑</td><td>Hormuz/Houthi strikes, OPEC+ disarray, CL +2.7%.</td></tr>
-<tr><td>Defense</td><td>High</td><td>↑</td><td>Escalating Middle East conflict.</td></tr>
-<tr><td>Precious Metals</td><td>Moderate</td><td>↑</td><td>War bid vs. 5% yields and a Fed hike.</td></tr>
-<tr><td>Healthcare</td><td>Low</td><td>→</td><td>Defensive; no catalyst.</td></tr>
-<tr><td>Technology</td><td>High</td><td>→/↑</td><td>Relief bounce after ~10% Nov drop; Huang testimony + China advisory = two-way risk.</td></tr>
-<tr><td>Financials</td><td>Moderate</td><td>↑</td><td>Higher-for-longer rates help NIM; credit spreads a warning.</td></tr>
-<tr><td>Industrials/Materials</td><td>Moderate</td><td>→</td><td>ISM print drives it; tariff overhang.</td></tr>
-<tr><td>Crypto</td><td>Moderate</td><td>↑</td><td>Risk-on follower, spot +3%.</td></tr></table></section>
+<section>
+<h2>🏦 Sector Assessment</h2>
+<div class="tbl"><table>
+<tr><th>Sector</th><th>Today</th><th>Phase</th><th>Tuesday read</th></tr>
+<tr><td>Semis / AI hardware</td><td>NVDA −6%, MU −7.7%, SNDK −12%, AVGO −2.6%</td><td><span class="badge b-dis">Distribution</span></td><td>Headline-driven; AVGO Wed AMC is next catalyst.</td></tr>
+<tr><td>Consumer discretionary</td><td>TSLA −10.7% (SpaceX talks ended)</td><td><span class="badge b-dis">Distribution</span></td><td>NQ drag; watch for dead-cat bounce.</td></tr>
+<tr><td>Communication</td><td>META +4.0%</td><td><span class="badge b-acc">Accumulation</span></td><td>Relative strength — rotation within mega-cap.</td></tr>
+<tr><td>Industrials / transports</td><td>CAT, UAL, FDX −3.5% to −4.7%</td><td><span class="badge b-dis">Distribution</span></td><td>Growth-scare tone (payrolls −6K in Nov).</td></tr>
+<tr><td>Energy</td><td>WTI −1.9%, Brent −1.9%</td><td><span class="badge b-man">Manipulation</span></td><td>Surplus vs. tanker attacks — whipsaw.</td></tr>
+<tr><td>Precious metals</td><td>Gold firm, silver +1.3% in Globex</td><td><span class="badge b-acc">Accumulation</span></td><td>Bid on risk-off; FOMC hike is the risk.</td></tr>
+</table></div>
+</section>
 
-<section><h2>✅ ICT Actionable Steps (Day-Trading Focus)</h2>
-<div class="grid2">
-<div class="card"><h4>London Kill Zone — Tuesday, December 1, 2026 (2–5 AM ET)</h4>
-<p class="muted">Elapsed before this report was published (8:41 AM ET).</p>
-<p>London delivered the overnight push: NQ held above 27,100, ES above 7,351, CL extended toward 85. Treat the London high in each as BSL for NY to raid; do not chase it.</p></div>
-<div class="card"><h4>Pre-Market Prep — Tuesday, December 1, 2026 (6–7 AM ET)</h4>
-<p><b>Reminder: every setup is structured for intraday, flat-by-close execution.</b></p>
-<p>Mark: NQ 27,100 (prior settle SSL) / 27,300–27,400 (BSL); ES 7,351 / 7,400; CL 83.80–84.00 / 85.00; GC 3,665 / 3,700. No entries 9:55–10:05 (ISM + JOLTS).</p></div>
-<div class="card wide"><h4>NY Open Kill Zone — Tuesday, December 1, 2026 (7–10 AM ET)</h4>
-<p><b>Setup 1 — MNQ Long:</b> Trigger: sweep below 27,100, then 5m MSS above 27,160. Entry 27,140 (FVG CE/OTE). Stop 27,060. T1 27,300, T2 27,400. <b>Time-stop:</b> exit by 11:00 AM if target not hit.</p>
-<p><b>Setup 2 — MES Short:</b> Trigger: data-driven run above 7,400 BSL, then 5m MSS below 7,385. Entry 7,395 (OTE). Stop 7,415. T1 7,365, T2 7,350. <b>Time-stop:</b> exit by 11:30 AM.</p>
-<p><b>Setup 3 — MGC Long:</b> Trigger: sweep below 3,665, MSS above 3,675. Entry 3,670. Stop 3,655. T1 3,700, T2 3,720. <b>Time-stop:</b> 11:00 AM.</p>
-<p><b>Setup 4 — MCL Long (conditional):</b> Only if CL holds 83.50 into the 9:00 open. Entry 84.00 on CISD from 83.80–84.00. Stop 83.40. T1 85.00, T2 85.60. <b>Time-stop:</b> 11:00 AM.</p>
-<p><b>Silver Bullet (9:50–10:10):</b> ISM/JOLTS at 10:00 — no pre-print entry. Trade the first 1m FVG after the post-10:00 displacement + MSS; stop beyond the swing (max 40 NQ pts); target 27,300 (long) or 27,100 (short). No FVG by 10:10 = no trade.</p></div>
-<div class="card"><h4>NY Lunch — Tuesday, December 1, 2026 (12–1:30 PM ET)</h4>
-<p>Flatten scalps; move any remaining day-trade stops to breakeven. No new entries in the lunch range — it builds the liquidity the afternoon raids.</p></div>
-<div class="card"><h4>NY Afternoon — Tuesday, December 1, 2026 (1:30–4 PM ET)</h4>
-<p>Only if NQ/ES are trending: one continuation entry on a 15m FVG retest in the direction of the AM MSS, stop beyond the lunch range, target the AM extreme. Watch for Huang testimony headlines. <b>Flatten ALL day-trade positions by 4:00 PM ET.</b></p></div></div></section>
+<section>
+<h2>✅ ICT Actionable Steps (Day-Trading Focus)</h2>
+<p class="note">All levels on NQH27 / ESH27 (March) unless noted. To trade Dec: NQZ26 = NQH27 − 282, ESZ26 = ESH27 − 66.</p>
 
-<section><h2>⚠️ Risk &amp; Mindset</h2>
-<table><tr><th>Position Sizing</th><th>Narrative Discipline</th><th>Upcoming Catalysts</th><th>ICT Mindset</th><th>Overnight Hold Warning</th></tr>
-<tr><td>Micros only; half size around 10:00 ISM/JOLTS. Max 1R loss per setup, 2R daily stop.</td><td>"Hike is priced" and "war = higher oil" are both consensus. Trade the reaction, not the headline.</td><td>ISM/JOLTS today; ADP + EIA Wed; ISM Svcs + Huang Thu; NFP Fri; OPEC+ Sun; FOMC Dec 9.</td><td>Wait for the sweep, then MSS/CISD. No displacement, no trade.</td><td>Default flat by close. Middle East weekend headlines + OPEC+ Sunday make overnight/weekend carry an exception requiring explicit conviction.</td></tr></table></section>
+<div class="blk"><h3>🌙 Overnight Watch — Tonight, Monday, December 7, 2026</h3>
+<ul>
+<li>Asia range so far: NQH27 26,698–26,850.75 · ESH27 7,278.5–7,306.5. A run below 26,662 / 7,276 overnight moves the SSL targets to 26,322.75 / 7,256.75.</li>
+<li>Headline risks: Nvidia filing/DOJ, Hormuz/UAE tanker strikes, USD/JPY &gt;160 intervention, BTC near $47K.</li>
+<li>No positions held overnight.</li>
+</ul></div>
 
-<section><h2>📊 Market Snapshot</h2>
-<table><tr><th>Asset</th><th>Last</th><th>Move</th><th>Bias</th><th>Key Levels</th></tr>
-<tr><td>NQ (Dec 26 · NQZ26)</td><td>27,240.25</td><td class="up">+139.75 (+0.52%)</td><td>↑</td><td>27,400 / 27,300 · 27,100 (settle) / 27,000 / 26,850</td></tr>
-<tr><td>ES (Dec 26 · ESZ26)</td><td>7,382.75</td><td class="up">+31.75 (+0.43%)</td><td>↑</td><td>7,420 / 7,400 · 7,351 (settle) / 7,330 / 7,303</td></tr>
-<tr><td>WTI Crude (Jan 27 · CLF27)</td><td>84.66</td><td class="up">+2.26 (+2.74%)</td><td>↑</td><td>85.60 / 85.00 · 84.00 / 83.50 / 82.40 (settle)</td></tr>
-<tr><td>Brent (BZ=F)</td><td class="muted">unavailable</td><td>—</td><td>↑</td><td>No verified futures quote</td></tr>
-<tr><td>Gold (GC=F)</td><td>3,684.20</td><td class="up">+18.40 (+0.50%)</td><td>↑</td><td>3,720 / 3,700 · 3,665.80 (settle) / 3,650</td></tr>
-<tr><td>Silver (SI=F)</td><td class="muted">unavailable</td><td>—</td><td>→</td><td>No verified futures quote</td></tr>
-<tr><td>BTC (CME BTC=F)</td><td class="muted">unavailable</td><td>—</td><td>↑</td><td>Spot ~60,836 context only</td></tr></table>
-<p class="muted small">Quotes: Yahoo Finance futures (Dec 1 premarket snapshot). Prior settles derived as last minus change. Yahoo individual quote/history pages returned stale data this run; PDH/PDL and prior-week high/low could not be verified and are not shown.</p></section>
+<div class="blk"><h3>🌍 London Kill Zone — Tuesday, December 8, 2026 (2–5 AM ET)</h3>
+<ul>
+<li>Mark which side of the Asia range London raids. A London sweep of 26,698 that reverses = bullish NY bias toward 26,950; a London sweep of 26,850.75 that fails = bearish NY bias toward 26,662.</li>
+<li>CL: London ran 84.86 yesterday then reversed — watch for a repeat fake-out above 81.59.</li>
+<li>Observation only; no London execution planned.</li>
+</ul></div>
 
-</main><footer>Educational purposes only — not financial advice. Futures trading involves substantial risk of loss.</footer></body></html>
+<div class="blk"><h3>☕ Pre-Market Prep — Tuesday, December 8, 2026 (6–7 AM ET)</h3>
+<ul>
+<li>Setups are structured for intraday, flat-by-close execution — no carry into FOMC.</li>
+<li>Log the London high/low and the 6:00 AM NFIB reaction. Re-check that NQH27 levels are still within ~3% of the live price.</li>
+<li>Reduce size: pre-FOMC Tuesdays often range. Max 2 trades per instrument.</li>
+</ul></div>
+
+<div class="blk"><h3>🔔 NY Open Kill Zone — Tuesday, December 8, 2026 (7–10 AM ET)</h3>
+<div class="setup"><b>Setup A — MNQ <span class="L">Long</span> (SSL raid)</b><ul>
+<li>Entry trigger: Sweep of PDL 26,662 (into 26,600–26,640), then 5m bullish MSS above the sweep-leg high with CISD; enter at the FVG CE / OTE ≈ 26,700.</li>
+<li>Stop: 26,590 · Targets: T1 26,850.75 · T2 26,950</li>
+<li>Time stop: 11:30 AM ET. Invalid if no MSS by 10:30 or a 15m close below 26,560.</li></ul></div>
+<div class="setup"><b>Setup B — MNQ <span class="S">Short</span> (Judas into premium)</b><ul>
+<li>Entry trigger: Rally into 26,950–27,045 (RTH high BSL + bearish FVG), then 5m bearish MSS + CISD; enter 26,975 (OTE).</li>
+<li>Stop: 27,090 · Targets: T1 26,773 (settle) · T2 26,662 (PDL)</li>
+<li>Time stop: 11:30 AM ET. Invalid on a 15m close above 27,100.</li></ul></div>
+<div class="setup"><b>Setup C — MES <span class="L">Long</span> (SMT)</b><ul>
+<li>Entry trigger: NQ takes 26,662 while ES holds above 7,276 (SMT divergence), then ES MSS above 7,300; enter 7,295.</li>
+<li>Stop: 7,270 · Targets: T1 7,320 · T2 7,343.5</li>
+<li>Time stop: 11:00 AM ET.</li></ul></div>
+<div class="setup"><b>Setup D — MES <span class="S">Short</span></b><ul>
+<li>Entry trigger: Raid above 7,343.5 (RTH high), then CISD ↓ on 5m; enter 7,338.</li>
+<li>Stop: 7,356 · Targets: T1 7,297.25 · T2 7,276</li>
+<li>Time stop: 11:30 AM ET.</li></ul></div>
+<div class="setup"><b>Setup E — MCL <span class="S">Short</span></b><ul>
+<li>Entry trigger: Retrace into 82.40–82.70 (OTE of 83.63→81.18 leg), then 5m bearish MSS; enter 82.55.</li>
+<li>Stop: 83.00 · Targets: T1 81.18 · T2 80.80</li>
+<li>Time stop: 11:30 AM ET (before the ~12:00 PM EIA STEO).</li></ul></div>
+<div class="setup"><b>Setup F — MGC <span class="L">Long</span></b><ul>
+<li>Entry trigger: Sweep below 3,771.6, then 5m bullish MSS + CISD; enter 3,785.</li>
+<li>Stop: 3,765 · Targets: T1 3,820.9 · T2 3,847.8</li>
+<li>Time stop: 11:00 AM ET.</li></ul></div>
+</div>
+
+<div class="blk"><h3>🌤 NY Lunch / Afternoon — Tuesday, December 8, 2026 (12–4 PM ET)</h3>
+<ul>
+<li>12:00–1:30: no new entries (lunch + EIA STEO for CL).</li>
+<li>1:30–3:00 PM Silver Bullet (2–3 PM): only if the AM left an untapped draw (e.g. 26,950 or 26,662 not reached) — take the first FVG after a 1:30–2:00 sweep, half size, time stop 3:30.</li>
+<li><b>Flatten everything by 4:00 PM ET.</b> No exposure into Wednesday's FOMC.</li>
+</ul></div>
+</section>
+
+<section>
+<h2>⚠️ Risk &amp; Mindset</h2>
+<div class="card">
+<ul>
+<li><b>Default stance:</b> day trades only, flat by the close. Overnight or swing carry is a deliberate, flagged exception — and not this week.</li>
+<li>Event stack (FOMC Wed, CPI Thu, funding deadline Fri, roll Thu) = expect fake breaks. Require MSS/CISD confirmation; no anticipatory entries.</li>
+<li>VIX 23: widen nothing — cut size instead. Daily loss limit = 2 losing trades.</li>
+<li>Roll week: confirm which contract your chart/order ticket shows. A level on the wrong month is off by ~282 NQ / ~66 ES points.</li>
+<li>Price at dealing-range EQ = lowest-quality location. Wait for price to reach the edges.</li>
+</ul></div>
+</section>
+
+<section>
+<h2>📊 Market Snapshot</h2>
+<div class="tbl"><table>
+<tr><th>Contract</th><th>Last (~8:25 PM ET)</th><th>Chg vs settle</th><th>Dec 7 session H / L</th><th>Settle Dec 7</th></tr>
+<tr><td>NQ Mar 27 (NQH27) — trade month</td><td>26,765.25</td><td class="dn">−7.75</td><td>27,410.00 / 26,662.00</td><td>~26,773</td></tr>
+<tr><td>NQ Dec 26 (NQZ26)</td><td>26,465.25</td><td class="dn">−25.50</td><td>27,120.00 / 26,373.50</td><td>26,490.75</td></tr>
+<tr><td>ES Mar 27 (ESH27) — trade month</td><td>7,289.50</td><td class="dn">−7.75</td><td>7,398.25 / 7,276.00</td><td>7,297.25</td></tr>
+<tr><td>ES Dec 26 (ESZ26)</td><td>7,222.00</td><td class="dn">−9.25</td><td>7,331.00 / 7,209.50</td><td>7,231.25</td></tr>
+<tr><td>Crude Oil Jan 27 (CL)</td><td>81.12</td><td class="dn">−0.47</td><td>84.86 / 81.18</td><td>81.59</td></tr>
+<tr><td>Brent (BZ)</td><td>89.41</td><td class="dn">−0.48</td><td>—</td><td>89.89</td></tr>
+<tr><td>Gold Feb 27 (GC)</td><td>3,803.0</td><td class="up">+18.2</td><td>3,847.8 / 3,771.6</td><td>3,784.8</td></tr>
+<tr><td>Silver Mar 27 (SI)</td><td>45.655</td><td class="up">+0.593</td><td>—</td><td>45.062</td></tr>
+<tr><td>CME Bitcoin Dec 26 (BTC)</td><td>46,955</td><td class="dn">−880</td><td>Globex 48,230 / 46,845</td><td>47,835</td></tr>
+<tr><td>VIX / 10Y</td><td>23.26 / 5.00%</td><td>+1.59 / −0.02</td><td>—</td><td>—</td></tr>
+</table></div>
+<p class="note">Source: Yahoo Finance CME/NYMEX/COMEX delayed futures quotes and intraday chart data. Index closes (Nasdaq Composite, S&amp;P 500) cited as narrative only.</p>
+</section>
+
+</main>
+<footer>EOD Edition · Generated Monday, December 7, 2026 at 8:32 PM ET · Not financial advice. Micro contracts, defined risk, flat by 4 PM ET.</footer>
+</body></html>
