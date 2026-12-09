@@ -1,25 +1,38 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Setups — Tue Dec 8, 2026</title>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Setups — Wed Dec 9, 2026</title>
 <style>
-:root{--bg:#0d1117;--surface:#161b22;--border:#30363d;--text:#e6edf3;--muted:#8b949e;--green:#3fb950;--red:#f85149;--blue:#388bfd}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:12.5px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding:10px}
-h1{font-size:15px;margin:0 0 2px}.top{color:var(--muted);font-size:11.5px;margin-bottom:8px}
-.g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}@media(max-width:820px){.g{grid-template-columns:1fr}}
-.s{background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:7px 9px}
-.s b{font-size:13px}.L{color:var(--green)}.S{color:var(--red)}
-.s ul{margin:3px 0 0;padding-left:15px}.s li{margin:0}
-.f{color:var(--muted);font-size:11.5px;margin-top:8px;border-top:1px solid var(--border);padding-top:6px}
-</style></head><body>
-<h1>Setups — Tuesday, December 8, 2026</h1>
-<div class="top">Levels: NQ Mar 27 (NQH27) last 26,765.25 · ES Mar 27 (ESH27) last 7,289.50 · CL Jan 27 last 81.12 · GC Feb 27 last 3,803.0 as of 8:25 PM ET Dec 7. (Dec: NQZ26 = −282, ESZ26 = −66)</div>
+:root{--bg:#0d1117;--surface:#161b22;--surface2:#1c2128;--border:#30363d;--text:#e6edf3;--text-muted:#8b949e;--blue:#388bfd;--green:#3fb950;--red:#f85149;--yellow:#d29922;--purple:#bc8cff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:12.5px;line-height:1.4;padding:12px 16px}
+h1{font-size:15px;margin-bottom:2px}
+.top{color:var(--text-muted);font-size:12px;margin-bottom:10px}
+.g{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+@media(max-width:1000px){.g{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.g{grid-template-columns:1fr}}
+.s{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--blue);border-radius:6px;padding:8px 10px}
+.s.L{border-left-color:var(--green)}.s.S{border-left-color:var(--red)}.s.C{border-left-color:var(--purple)}
+.s h2{font-size:13px;margin-bottom:3px}
+.s.L h2{color:var(--green)}.s.S h2{color:var(--red)}.s.C h2{color:var(--purple)}
+.c{color:var(--yellow);font-size:11.5px}
+footer{margin-top:10px;color:var(--text-muted);font-size:12px;border-top:1px solid var(--border);padding-top:6px}
+</style>
+</head>
+<body>
+<h1>Setups — Wednesday, December 9, 2026 (FOMC day)</h1>
+<div class="top">Levels: MNQ/MES on Mar 27 (NQH27/ESH27) — NQ last 26,959.25 · ES last 7,317.75 · MCL (CL Jan 27) 82.28 · MGC (GC Feb 27) 3,783.60 as of ~4:59 PM ET Dec 8</div>
 <div class="g">
-<div class="s"><b>MGC <span class="L">Long</span></b><ul><li>Window: 8:30–11:00 ET</li><li>Trigger: sweep below 3,771.6, then MSS ↑ + CISD</li><li>Entry: 3,785 (FVG CE)</li><li>Stop: 3,765</li><li>Target 1: 3,820.9</li><li>Target 2: 3,847.8</li><li>Invalid if: no MSS by 10:00 or 11:00 time stop</li></ul></div>
-<div class="s"><b>MCL <span class="S">Short</span></b><ul><li>Window: 9:00–11:30 ET</li><li>Trigger: retrace into 82.40–82.70, then MSS ↓</li><li>Entry: 82.55 (OTE)</li><li>Stop: 83.00</li><li>Target 1: 81.18</li><li>Target 2: 80.80</li><li>Invalid if: 15m close &gt;83.00 or 11:30</li></ul></div>
-<div class="s"><b>MNQ <span class="L">Long</span></b><ul><li>Window: 9:30–11:30 ET</li><li>Trigger: SSL sweep below 26,662, then MSS ↑ + CISD</li><li>Entry: ~26,700 (FVG CE/OTE)</li><li>Stop: 26,590</li><li>Target 1: 26,850.75</li><li>Target 2: 26,950</li><li>Invalid if: no MSS by 10:30 or 15m close &lt;26,560</li></ul></div>
-<div class="s"><b>MNQ <span class="S">Short</span></b><ul><li>Window: 9:30–11:30 ET</li><li>Trigger: BSL raid into 26,950–27,045, then MSS ↓ + CISD</li><li>Entry: 26,975 (OTE)</li><li>Stop: 27,090</li><li>Target 1: 26,773</li><li>Target 2: 26,662</li><li>Invalid if: 15m close &gt;27,100 or 11:30</li></ul></div>
-<div class="s"><b>MES <span class="L">Long</span> (SMT)</b><ul><li>Window: 9:30–11:00 ET</li><li>Trigger: NQ takes 26,662 while ES holds 7,276, then ES MSS &gt;7,300</li><li>Entry: 7,295</li><li>Stop: 7,270</li><li>Target 1: 7,320</li><li>Target 2: 7,343.5</li><li>Invalid if: ES breaks 7,276 with NQ, or 11:00</li></ul></div>
-<div class="s"><b>MES <span class="S">Short</span></b><ul><li>Window: 9:30–11:30 ET</li><li>Trigger: raid above 7,343.5, then CISD ↓</li><li>Entry: 7,338</li><li>Stop: 7,356</li><li>Target 1: 7,297.25</li><li>Target 2: 7,276</li><li>Invalid if: 15m close &gt;7,356 or 11:30</li></ul></div>
+<div class="s L"><h2>MGC Long</h2>• Window: 2:00–5:00 AM ET<br>• Trigger: SSL sweep below 3,778.90, then 5m MSS up<br>• Entry: FVG CE ≈ 3,781<br>• Stop: 3,768<br>• Target 1: 3,800<br>• Target 2: 3,826<br>• Invalid if: 15m close &lt; 3,768 or 5:00 AM</div>
+<div class="s S"><h2>MNQ Short</h2>• Window: 9:30–11:30 AM ET<br>• Trigger: BSL run above 27,100.25 into FVG 27,100–27,114, then 5m MSS/CISD down<br>• Entry: FVG CE ≈ 27,090<br>• Stop: 27,175<br>• Target 1: 26,960<br>• Target 2: 26,800<br>• Invalid if: 5m close &gt; 27,175 or 11:30 AM; flat 1:45 PM</div>
+<div class="s L"><h2>MNQ Long</h2>• Window: 9:30–11:30 AM ET<br>• Trigger: SSL sweep below 26,698 / 26,662, then 5m MSS up<br>• Entry: OTE / FVG CE ≈ 26,700<br>• Stop: 26,600<br>• Target 1: 26,860<br>• Target 2: 26,960<br>• Invalid if: 5m close &lt; 26,600 or 11:30 AM; flat 1:45 PM</div>
+<div class="s S"><h2>MES Short</h2>• Window: 9:30–11:30 AM ET<br>• Trigger: BSL run above 7,345.25–7,345.75, then 5m MSS down<br>• Entry: FVG CE ≈ 7,343<br>• Stop: 7,360<br>• Target 1: 7,318<br>• Target 2: 7,290<br>• Invalid if: 5m close &gt; 7,360 or 11:30 AM; flat 1:45 PM</div>
+<div class="s L"><h2>MES Long</h2>• Window: 9:30–11:30 AM ET<br>• Trigger: sweep of equal lows 7,276.00 / 7,278.50, then 5m MSS up<br>• Entry: FVG CE ≈ 7,280<br>• Stop: 7,262<br>• Target 1: 7,305<br>• Target 2: 7,330<br>• Invalid if: 5m close &lt; 7,262 or 11:30 AM; flat 1:45 PM</div>
+<div class="s S"><h2>MCL Short</h2><span class="c">Conditional: after 10:30 AM EIA release</span><br>• Window: 10:35 AM–12:30 PM ET<br>• Trigger: spike above 82.63, then 5m MSS down<br>• Entry: FVG CE ≈ 82.55<br>• Stop: 83.10<br>• Target 1: 81.80<br>• Target 2: 80.80<br>• Invalid if: 5m close &gt; 83.10 or 12:30 PM</div>
+<div class="s C"><h2>MNQ Long/Short (post-FOMC)</h2><span class="c">Conditional: after 2:30 PM presser; half size</span><br>• Window: 2:45–3:45 PM ET<br>• Trigger: sweep of day's high or low, then 5m MSS + CISD back inside<br>• Entry: first FVG CE after MSS<br>• Stop: beyond sweep extreme (max 90 pts)<br>• Target 1: day's 50%<br>• Target 2: opposite intraday FVG<br>• Invalid if: no MSS by 3:30 PM; flat 3:55 PM</div>
 </div>
-<div class="f">High-impact data today: 6:00 AM NFIB · 8:30 AM Trade Balance · ~12:00 PM EIA STEO (CL) · FOMC Wed 2:00 PM, CPI Thu 8:30 AM.<br><b>Flat by 4 PM ET, no overnight holds.</b></div>
-</body></html>
+<footer>High-impact today (ET): 10:30 AM EIA crude · 2:00 PM FOMC decision · 2:30 PM Warsh presser · AVGO after close. No new risk 1:45–2:45 PM.<br>Flat by 4 PM ET, no overnight holds.</footer>
+</body>
+</html>
