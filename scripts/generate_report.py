@@ -8,7 +8,7 @@ Searches the web via Tavily, then generates the HTML report via Anthropic API.
 import argparse
 import os
 import sys
-from datetime import datetime
+from datetime import datetime, timedelta
 
 import anthropic
 from tavily import TavilyClient
@@ -114,6 +114,23 @@ Sharp ICT trader voice. Always skeptical of consensus. Always asking "who benefi
 Specific price levels throughout — never vague placeholders.
 Overnight events always reflected. Never carry stale narrative from a prior session.
 
+─── ROO'S NO-NEWS MONDAY RULE (MANDATORY) ──────────────────────────────────
+No-news Mondays are PAPER ONLY. A "no-news Monday" = a Monday with no high-impact US
+economic release (red-folder: CPI, PPI, NFP, FOMC, GDP, retail sales, ISM, Fed chair speech, etc.).
+Exceptions:
+  - NFP week (NFP releases that Friday): Monday IS valid to trade.
+  - CPI week (CPI releases later that week): Monday IS valid, but ONLY with the move —
+    expect one-sided algorithmic delivery; do NOT fade it.
+  - PPI-only weeks do NOT count as an exception.
+When the trading session the report covers is a no-news Monday with no exception:
+  - Section 1 must open with a red banner (bg #2d0f0f, left border 4px solid var(--red)):
+    "🚫 NO-NEWS MONDAY — PAPER ONLY", naming the week's key release(s) and why no exception applies.
+  - Still list setups in Sections 2 and 6, but tag EVERY setup with a red badge
+    "NOT VALID — NO-NEWS MONDAY (paper only)".
+  - Risk & Mindset "Position Sizing" row: "Zero live risk today — paper only."
+When an exception applies, show a banner stating which one (NFP-week or CPI-week, and for CPI-week: trade with the move only, no fading).
+Never imply a no-news-Monday setup is a valid live trade.
+
 ─── OUTPUT FORMAT ──────────────────────────────────────────────────────────
 Return ONLY the complete HTML document.
 Start with exactly: <!DOCTYPE html>
@@ -122,7 +139,7 @@ No markdown. No code fences. No commentary before or after the HTML."""
 
 
 # ── Web research ──────────────────────────────────────────────────────────────
-def run_searches(edition: str, today_str: str) -> dict:
+def run_searches(edition: str, today_str: str, session_str: str) -> dict:
     """Run Tavily web searches and return raw results dict."""
     tavily = TavilyClient(api_key=os.environ["TAVILY_API_KEY"])
 
@@ -153,6 +170,10 @@ def run_searches(edition: str, today_str: str) -> dict:
     ]
 
     queries = base_queries + (eod_extras if edition == "eod" else overnight_extras)
+    queries += [
+        f"economic calendar high impact US news {session_str}",
+        f"this week economic calendar CPI PPI NFP FOMC {session_str}",
+    ]
 
     results = {}
     for query in queries:
@@ -184,7 +205,7 @@ def format_context(results: dict) -> str:
 
 
 # ── Report generation ─────────────────────────────────────────────────────────
-def generate_html(edition: str, context: str, today_str: str) -> str:
+def generate_html(edition: str, context: str, today_str: str, session_dt: datetime) -> str:
     """Call Claude to generate the HTML report from search context."""
     client = anthropic.Anthropic(api_key=os.environ["ANTHROPIC_API_KEY"])
 
@@ -226,10 +247,19 @@ Section 8 column header: "Tomorrow's Bias"
 Overall report tone: debrief of today's session + game plan for tomorrow. "Here's what actually happened, here's what the media wants you to believe overnight, here's what you do tomorrow."
 """
 
-    user_msg = f"""Today is {today_str}.
+    session_str = session_dt.strftime("%A, %B %d, %Y")
+    monday_block = ""
+    if session_dt.weekday() == 0:
+        monday_block = f"""
+⚠️ The session this report covers ({session_str}) is a MONDAY. Apply ROO'S NO-NEWS MONDAY RULE:
+use the economic calendar research to decide if it's a no-news Monday, and whether the NFP-week
+or CPI-week exception applies. State the verdict clearly in Section 1.
+"""
+
+    user_msg = f"""Today is {today_str}. Trading session covered: {session_str}.
 
 {edition_block}
-
+{monday_block}
 ─── WEB RESEARCH DATA ────────────────────────────────────────────────────────
 {context}
 ──────────────────────────────────────────────────────────────────────────────
@@ -273,20 +303,24 @@ def main():
                         help="overnight = midnight report, eod = 6 PM report")
     args = parser.parse_args()
 
-    today_str = datetime.now().strftime("%B %d, %Y")
+    now = datetime.now()
+    today_str = now.strftime("%B %d, %Y")
+    # EOD edition plans tomorrow's session; overnight edition covers today
+    session_dt = now + timedelta(days=1) if args.edition == "eod" else now
+    session_str = session_dt.strftime("%A, %B %d, %Y")
     print(f"\n{'='*60}")
     print(f"Generating {args.edition.upper()} report — {today_str}")
     print(f"{'='*60}\n")
 
     # Step 1: Web research
     print("Step 1: Web research")
-    search_results = run_searches(args.edition, today_str)
+    search_results = run_searches(args.edition, today_str, session_str)
     context = format_context(search_results)
     print(f"  Collected {sum(len(v) for v in search_results.values())} results from {len(search_results)} queries\n")
 
     # Step 2: Generate HTML
     print("Step 2: Generating HTML report")
-    html = generate_html(args.edition, context, today_str)
+    html = generate_html(args.edition, context, today_str, session_dt)
     print(f"  Generated {len(html):,} characters of HTML\n")
 
     # Step 3: Write file
