@@ -904,3 +904,7 @@ To https://github.com/CtrlAltRoo/roo.git
 To https://github.com/CtrlAltRoo/roo.git
    e32d98b..4ce1148  main -> main
 [2026-12-20 00:16:26] Push succeeded.
+[main 27fba29] report: daily futures update 2026-12-21
+ 1 file changed, 5 insertions(+)
+fatal: unable to access 'https://github.com/CtrlAltRoo/roo.git/': Could not resolve host: github.com
+[2026-12-21 13:03:43] Push FAILED — check token or network.
